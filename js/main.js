@@ -65,7 +65,7 @@ document.addEventListener('click', (event) => {
   if (!image) return;
 
   lightboxTrigger = trigger;
-  lightboxImage.src = image.currentSrc || image.src;
+  lightboxImage.src = trigger.dataset.fullImage || image.currentSrc || image.src;
   lightboxImage.alt = image.alt;
   lightbox.classList.add('is-open');
   lightbox.setAttribute('aria-hidden', 'false');
@@ -112,7 +112,6 @@ if ('IntersectionObserver' in window) {
     });
   }, { threshold: 0.14 });
   document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
-} else {
-  document.querySelectorAll('.reveal').forEach((element) => element.classList.add('visible'));
+  document.documentElement.classList.add('reveal-enabled');
 }
 
